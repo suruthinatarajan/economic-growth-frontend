@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Economic Growth and Job Security</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>📈 Economic Growth and Job Security</h1>
+  <canvas id="jobChart" width="600" height="400"></canvas>
+
+  <script>
+    fetch('job_data.json')
+      .then(response => response.json())
+      .then(data => {
+        const labels = data.map(item => item.year);
+        const values = data.map(item => item.jobs);
+
+        new Chart(document.getElementById('jobChart'), {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [{
+              label: 'Jobs per Year',
+              data: values,
+              backgroundColor: 'skyblue'
+            }]
+          }
+        });
+      });
+  </script>
+</body>
+</html>
